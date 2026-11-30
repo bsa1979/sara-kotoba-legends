@@ -1,6 +1,8 @@
-const cacheName='kotoba-aldea-campaign-v9';
+const cacheName='kotoba-aldea-campaign-v10';
 const files=[
   "./index.html",
+  "./aventura.html",
+  "./assets/regalo-portada.jpg",
   "./manifest.webmanifest",
   "./style.css",
   "./adventure.css",
@@ -209,5 +211,6 @@ const files=[
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(async cache=>{for(let i=0;i<files.length;i+=4)await cache.addAll(files.slice(i,i+4).map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kotoba-aldea-')&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
+ if(event.request.destination==='video'||event.request.headers.has('range'))return;
  event.respondWith(caches.open(cacheName).then(async cache=>(await cache.match(event.request))||(event.request.mode==='navigate'?await cache.match('./index.html'):null)||fetch(event.request)))});
 
