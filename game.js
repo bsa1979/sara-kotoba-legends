@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const canvas=$('world'), ctx=canvas.getContext('2d'), panel=$('panel');
-const key='kotoba.valle.v1', defaults={academy:"",music:false,lang:"es",seals:"",region:0,chapter:0,actor:"vody",stage:0,x:243,started:false,name:'Sara',dedication:'Feliz cumpleaños, Sara',coat:0,sound:true};
+const key='kotoba.valle.v1', defaults={badges:0,trialPending:0,academy:"",music:false,lang:"es",seals:"",region:0,chapter:0,actor:"vody",stage:0,x:243,started:false,name:'Sara',dedication:'Feliz cumpleaños, Sara',coat:0,sound:true};
 let state={...defaults}, storageOK=true;
 try{const s=JSON.parse(localStorage.getItem(key)||'{}');
   for(const k of Object.keys(defaults))if(typeof s[k]===typeof defaults[k])state[k]=s[k];

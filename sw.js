@@ -1,7 +1,8 @@
-const cacheName='kotoba-aldea-campaign-v10';
+const cacheName='kotoba-aldea-campaign-v11';
 const files=[
   "./index.html",
   "./aventura.html",
+  "./guardian.js", "./guardian.css",
   "./assets/regalo-portada.jpg",
   "./manifest.webmanifest",
   "./style.css",

@@ -1,0 +1,12 @@
+.guardian-arena{height:clamp(136px,42dvh,310px);position:relative;overflow:hidden;isolation:isolate;border:1px solid #e3c587;border-radius:8px;background-size:cover;background-position:center}
+.guardian-lane{position:absolute;inset-block:0;width:33.333%;border-inline-end:1px dashed #fff8}
+.guardian-lane.danger{background:repeating-linear-gradient(135deg,#d53a6f66 0 12px,#e76e8733 12px 24px);box-shadow:inset 0 0 0 3px #ffd6e5}
+.guardian-lane.danger::after{content:"!";position:absolute;bottom:2px;left:8px;font:bold 24px Georgia;color:white}
+.guardian-hero,.guardian-spirit{position:absolute;transform:translateX(-50%);transition:left .2s ease-out;pointer-events:none}
+.guardian-hero{bottom:0;height:54%;width:30%;object-fit:contain;filter:drop-shadow(0 3px 4px #1a112a)}
+.guardian-spirit{top:7%;display:grid;place-items:center;width:clamp(42px,8vh,66px);aspect-ratio:1;border:2px solid #ffdc94;border-radius:50%;color:#fff;font:bold 25px Georgia;background:radial-gradient(#9b537a,#49275b);box-shadow:0 0 16px #fce2a8;animation:guardianHover 2s ease-in-out infinite alternate}
+.guardian-spirit::before{content:attr(data-emblem);position:absolute;right:80%;color:#ffe8b9;font-size:1.05em}
+.guardian-beam{position:absolute;top:15%;bottom:18%;width:7px;border-radius:50%;background:white;box-shadow:0 0 12px 5px #ffe4a0;animation:guardianCast .4s ease-out forwards}
+@keyframes guardianHover{to{margin-top:7px;box-shadow:0 0 23px #fff3cc}}
+@keyframes guardianCast{to{opacity:0;width:2px}}
+@media(prefers-reduced-motion:reduce){.guardian-spirit{animation:none}.guardian-hero,.guardian-spirit{transition:none}}
