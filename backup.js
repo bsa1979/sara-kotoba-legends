@@ -12,7 +12,7 @@ function readBackup(text){
   if(file?.game!=='Sara Kotoba Legends'||file.version!==1||!data)throw Error();
   const result={};
   for(const [field,initial] of Object.entries(defaults)){
-    if(['academy','badges','trialPending'].includes(field)&&!Object.hasOwn(data,field)){result[field]=initial;continue}
+    if(['academy','badges','trialPending','routeLoot','routePending'].includes(field)&&!Object.hasOwn(data,field)){result[field]=initial;continue}
     if(typeof data[field]!==typeof initial)throw Error();
     result[field]=data[field];
   }
@@ -22,6 +22,7 @@ function readBackup(text){
      !Object.hasOwn(actors,result.actor)||!Object.hasOwn(languageNames,result.lang)||
      result.name.length>24||result.dedication.length>64||
      (result.seals&&!result.seals.split(',').every(n=>/^\d{1,2}$/.test(n)&&int(Number(n),0,27))))throw Error();
+  for(const field of ['routeLoot','routePending'])if(result[field]&&!result[field].split(',').every(n=>/^\d{1,2}$/.test(n)&&int(Number(n),0,80)))throw Error();
   if(result.academy&&!validAcademy(JSON.parse(result.academy)))throw Error();
   return result;
 }

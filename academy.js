@@ -47,11 +47,13 @@ function openWorkbook(w=Math.floor(workbook.last/3)){
     const topic=s===0?lessons27.slice(w*3,w*3+3).map(e=>e.glyph).join('  '):fieldCard(w,0,s===2).title;
     btn((step===cap(id)?'✦ ':'')+label+' · '+topic+' ('+step+'/'+cap(id)+')',()=>openSession(id));
   });
+  btn(routeT('Aventuras del reino|Realm adventures|Aventures del regne|Aventures du royaume|王国の冒険'),()=>routeMap(w%7));
   if(workbook.review.length)btn(txt('Mi repaso','My review','El meu repàs','Mes révisions','復習帳')+' · '+workbook.review.length,practiceReview);
   const credit=el('a',txt('Créditos de trazos y voz','Writing and voice credits','Crèdits dels traços i la veu','Crédits des tracés et de la voix','筆順・音声のクレジット'));
   credit.href='writing-credits.txt';credit.target='_blank';credit.rel='noopener';credit.className='academy-credit';$('body').append(credit);
 }
-function openSession(id,repeatStep=null){
+function openSession(id,repeatStep=null,fromMission=false){
+  if(!fromMission&&repeatStep===null&&workbook.records[id][0]===0&&!routeHas('routeLoot',id)){routeBrief(id);return}
   workbook.last=id;saveBook();
   const w=Math.floor(id/3),subject=id%3,record=workbook.records[id],repeat=record[0]===cap(id);
   const step=repeat?(repeatStep??0):record[0];

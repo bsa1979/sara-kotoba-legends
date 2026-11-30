@@ -10,3 +10,9 @@
 @keyframes guardianHover{to{margin-top:7px;box-shadow:0 0 23px #fff3cc}}
 @keyframes guardianCast{to{opacity:0;width:2px}}
 @media(prefers-reduced-motion:reduce){.guardian-spirit{animation:none}.guardian-hero,.guardian-spirit{transition:none}}
+
+.route-board .guardian-hero{height:36%;z-index:2}
+.route-target,.route-drop{position:absolute;transform:translateX(-50%);pointer-events:none;text-shadow:0 2px 3px #371633,0 0 12px currentColor}
+.route-target{font: bold clamp(32px,8vh,52px) Georgia;color:#ffe9aa;transition:left .2s}
+.route-drop{top:0;font: bold clamp(22px,6vh,40px) Georgia;color:#ffa5c4}
+.route-drop.light{color:#fff09d}
