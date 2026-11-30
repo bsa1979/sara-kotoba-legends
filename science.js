@@ -1,0 +1,12 @@
+/* Formative field notes. Question, alternatives, correct index and worked explanation. */
+const science=[
+ ['Medir la escarcha','Dos hojas miden 2,4 cm y 18 mm. ¿Cuánto suman en milímetros?',['20,4 mm','42 mm','240 mm'],1,'Un centímetro equivale a diez milímetros. 2,4 cm son 24 mm y 24 + 18 = 42 mm.'],
+ ['El deshielo','En un frasco cerrado se derriten 80 g de hielo puro. ¿Qué masa de agua líquida queda cuando todo se funde?',['Menos de 80 g','Más de 80 g','80 g'],2,'Al fundirse, el agua cambia de estado. Como el frasco permanece cerrado, conserva sus 80 g.'],
+ ['El cargamento','Una pieza tiene 120 g de masa y ocupa 40 cm³. ¿Qué densidad anotas en el manifiesto?',['3 g/cm³','4800 g/cm³','0,33 g/cm³'],0,'La densidad es masa dividida entre volumen. 120 g ÷ 40 cm³ = 3 g/cm³.'],
+ ['La travesía','La barca recorre 180 m en 60 s. ¿Cuál es su rapidez media?',['120 m/s','0,33 m/s','3 m/s'],2,'Rapidez media = distancia recorrida ÷ tiempo empleado. 180 m ÷ 60 s = 3 m/s.'],
+ ['Las luces del teatro','Una lámpara se apaga al interrumpir un cable de su circuito en serie. ¿Qué restablece la corriente?',['Cerrar el circuito','Enfriar la bombilla','Pintar el cable'],0,'La corriente necesita un camino conductor cerrado entre los bornes de la fuente.'],
+ ['La pista de hielo','Odette desliza una cinta sobre hielo liso y sobre tela rugosa con la misma velocidad inicial. ¿En qué superficie se detendrá antes si hay más rozamiento en la tela?',['En el hielo','En la tela','A la vez'],1,'El rozamiento se opone al deslizamiento. Una fuerza de rozamiento mayor produce una mayor desaceleración para la misma masa.'],
+ ['El contrapeso','Elevas el mismo contrapeso desde el suelo hasta dos balcones. ¿Dónde gana más energía potencial gravitatoria?',['A 2 m','En ambos por igual','A 6 m'],2,'Cerca de la superficie terrestre, la energía potencial ganada es m × g × altura. Triplicar la altura triplica la ganancia.'],
+ ['Las salinas de cristal','Hay sal disuelta en agua. Quieres conservar los cristales de sal. ¿Qué método eliges?',['Filtrar con papel','Evaporar el agua','Usar un imán'],1,'La sal disuelta atraviesa el filtro con el agua. Cuando el agua se evapora, la sal queda y cristaliza.'],
+ ['El sello de hierro','En el palacio ves tres transformaciones. ¿En cuál aparecen sustancias nuevas?',['Se oxida una llave de hierro','Se rompe una lámina de hielo','Se funde la cera'],0,'La oxidación del hierro produce óxidos y otros productos de corrosión. Romper hielo y fundir cera son cambios físicos.']
+];
