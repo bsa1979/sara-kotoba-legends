@@ -72,7 +72,7 @@ function openSession(id,repeatStep=null){
       const box=el('div','','study-grid'),side=el('div',''),inkArea=el('div','');box.append(inkArea,side);$('body').append(box);
       const script=w<15?'ひらがな':w<21?'カタカナ':'漢字';
       side.append(el('strong',script+' · '+e.reading));
-      if(guided)side.append(el('p',e.word+' · '+e.romaji));
+      if(guided){side.append(el('p',e.word+' · '+e.romaji));if(e.word!==e.glyph)side.append(el('p',txt('Traza solo','Write only','Traça només','Trace seulement','練習する文字')+' '+e.glyph))}
       side.append(el('p',txt(...e.gloss)));
       side.append(el('p',guided?txt('Sigue la marca cobriza. Levanta el dedo al terminar cada trazo.','Follow the copper mark. Lift your finger after each stroke.','Seguix la marca de coure. Alça el dit després de cada traç.','Suis le repère cuivré. Lève le doigt après chaque trait.','銅色の印から書き、一画ずつ指を離そう。'):txt('Recuerda el signo de esta lección. Si lo necesitas, vuelve a mostrar la guía.','Recall the character from this lesson. Show the guide again if you need it.','Recorda el signe de la lliçó. Si cal, torna a mostrar la guia.','Retrouve le caractère de la leçon. Réaffiche le guide si besoin.','この課の文字を思い出して書こう。必要なら手本を表示しよう。')));
       const feedback=el('p','');feedback.setAttribute('aria-live','polite');side.append(feedback);
@@ -83,10 +83,10 @@ function openSession(id,repeatStep=null){
     if(step===9){
       const letter=fieldLetters[w],term=group[letter.key].word;
       modal(top,txt('Una carta del reino','A letter from the realm','Una carta del regne','Une lettre du royaume','王国からの手紙'));
-      para(letter.sentence.replace(term,'〔　〕'),'jp');para(txt(...letter.gloss));audioButton(letter.sentence);
+      para(letter.sentence.replace(term,'〔　〕'),'jp');para(state.lang==='ja'?'音声を聞いて、空欄に入る言葉を選ぼう。':txt(...letter.gloss));audioButton(letter.sentence);
       const feedback=el('p','');$('body').append(feedback);
       for(const entry of group)btn(entry.word,()=>{if(entry.word!==term){noteReview(w*3+letter.key);feedback.textContent=txt(...entry.gloss);return}
-        feedback.textContent=letter.sentence;$('actions').replaceChildren();audioButton(letter.sentence);btn(txt('Continuar','Continue','Continua','Continuer','次へ'),next,true)});
+        feedback.textContent=letter.gloss[4];para(txt(...particleNotes[sentenceFocus[w][1]].split('|')));$('actions').replaceChildren();audioButton(letter.sentence);btn(txt('Practicar la partícula','Practise the particle','Practica la partícula','Travailler la particule','助詞の練習'),()=>particlePractice(w,next));btn(txt('Continuar','Continue','Continua','Continuer','次へ'),next,true)});
       return;
     }
     // Retrieve an earlier week's word after a gap; the first week revisits its own three.
@@ -101,6 +101,7 @@ function openSession(id,repeatStep=null){
       $('actions').replaceChildren();feedback.textContent=entry.word+' · '+entry.romaji+' · '+txt(...entry.gloss);btn(txt('Continuar','Continue','Continua','Continuer','次へ'),next,true);
     });btn(txt('Ver transcripción','Show transcript','Mostra la transcripció','Afficher la transcription','文字を表示'),()=>{feedback.textContent=entry.word+' · '+entry.romaji});return;
   }
+  if(subject===1&&step===4){matterReason(w,top,next);return}
   if(subject===1&&step===6){investigateModel(w,top,next);return}
   if(subject===1&&step===5){
     const item=science[w%science.length];modal(top,translate(item[0]));para(translate(item[1]));
@@ -108,7 +109,7 @@ function openSession(id,repeatStep=null){
       fb.textContent=translate(item[4]);if(i===item[3]){$('actions').replaceChildren();btn(txt('Continuar','Continue','Continua','Continuer','次へ'),next,true)}
     }));return;
   }
-  const task=fieldCard(w,step,subject===2);modal(top,task.title);para(task.prompt);
+  const task=subject===1&&step===3?matterCase(w):fieldCard(w,step,subject===2);modal(top,task.title);para(task.prompt);
   const obs=el('pre',task.observed,'inscription study-observed');$('body').append(obs);
   const input=document.createElement('input');input.type='text';input.inputMode='decimal';input.maxLength=14;
   const label=el('label',txt('Resultado','Result','Resultat','Résultat','答え')+(task.unit?' ('+task.unit+')':''));label.append(input);$('body').append(label);
@@ -120,7 +121,7 @@ function openSession(id,repeatStep=null){
     answered=true;input.disabled=true;response.textContent='✓ '+task.why;$('actions').replaceChildren();btn(txt('Continuar','Continue','Continua','Continuer','次へ'),next,true);
   }
   btn(txt('Comprobar','Check','Comprova','Vérifier','確認'),check,true);input.onkeydown=e=>{if(e.key==='Enter')check()};
-  btn(translate('Pista'),()=>{response.textContent=task.why.split('\n')[0]});
+  btn(translate('Pista'),()=>{response.textContent=task.hint||task.why.split('\n')[0]});
 }
 const journeyJournal=$('journal').onclick;
 $('journal').onclick=()=>{journeyJournal();const link=btn(academyName(),()=>openWorkbook(),true);$('actions').prepend(link)};

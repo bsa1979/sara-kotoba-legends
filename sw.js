@@ -1,4 +1,4 @@
-const cacheName='kotoba-aldea-campaign-v8';
+const cacheName='kotoba-aldea-campaign-v9';
 const files=[
   "./index.html",
   "./manifest.webmanifest",
@@ -54,6 +54,8 @@ const files=[
   "./voices.js",
   "./writing.js",
   "./academy.js",
+  "./matter.js",
+  "./sentence-notes.js",
   "./experiment.js",
   "./assets/voices/letter-1.mp3",
   "./assets/voices/letter-10.mp3",
@@ -204,7 +206,7 @@ const files=[
   "./assets/voices/v119.mp3",
   "./assets/voices/v120.mp3"
 ];
-self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(async cache=>{for(let i=0;i<files.length;i+=4)await cache.addAll(files.slice(i,i+4))}).then(()=>self.skipWaiting())));
+self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(async cache=>{for(let i=0;i<files.length;i+=4)await cache.addAll(files.slice(i,i+4).map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kotoba-aldea-')&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
  event.respondWith(caches.open(cacheName).then(async cache=>(await cache.match(event.request))||(event.request.mode==='navigate'?await cache.match('./index.html'):null)||fetch(event.request)))});

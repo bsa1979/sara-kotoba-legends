@@ -11,8 +11,8 @@ const lessons27=`
 く ku くも kumo nube|cloud|núvol|nuage|雲
 け ke けむり kemuri humo|smoke|fum|fumée|煙
 こ ko こえ koe voz|voice|veu|voix|声
-さ sa さかな sakana pescado|fish|peix|poisson|魚
-し shi しろ shiro blanco|white|blanc|blanc|白
+さ sa さかな sakana pez o pescado|fish|peix|poisson|魚
+し shi しろ shiro el color blanco|the colour white|el color blanc|la couleur blanche|白
 す su すな suna arena|sand|arena|sable|砂
 せ se せかい sekai mundo|world|món|monde|世界
 そ so そら sora cielo|sky|cel|ciel|空
@@ -27,7 +27,7 @@ const lessons27=`
 ね ne ねこ neko gato|cat|gat|chat|猫
 の no のはら nohara pradera|meadow|prat|prairie|野原
 は ha はな hana flor|flower|flor|fleur|花
-ひ hi ひる hiru mediodía|midday|migdia|midi|昼
+ひ hi ひる hiru mediodía o periodo diurno|midday or daytime|migdia o temps de dia|midi ou journée|昼
 ふ fu ふね fune barco|boat|vaixell|bateau|船
 へ he へや heya habitación|room|habitació|chambre|部屋
 ほ ho ほし hoshi estrella|star|estrela|étoile|星
@@ -46,24 +46,24 @@ const lessons27=`
 ろ ro ろうそく rōsoku vela|candle|espelma|bougie|ろうそく
 わ wa わた wata algodón|cotton|cotó|coton|綿
 ん n ほん hon libro|book|llibre|livre|本
-ア a アイス aisu helado|ice cream|gelat|glace|アイスクリーム
-イ i インク inku tinta|ink|tinta|encre|インク
-ウ u ウール ūru lana|wool|llana|laine|羊毛
-エ e エプロン epuron delantal|apron|davantal|tablier|エプロン
-オ o オレンジ orenji naranja|orange|taronja|orange|オレンジ
-カ ka カメラ kamera cámara de fotos|camera|càmera de fotos|appareil photo|カメラ
-キ ki キロ kiro kilo|kilo|quilo|kilo|キロ
-ク ku クラス kurasu clase|class|classe|classe|クラス
-ケ ke ケーキ kēki pastel|cake|pastís|gâteau|ケーキ
-コ ko コート kōto abrigo|coat|abric|manteau|コート
-サ sa サラダ sarada ensalada|salad|ensalada|salade|サラダ
-シ shi シール shīru pegatina|sticker|adhesiu|autocollant|シール
-ス su スキー sukī esquí|skiing|esquí|ski|スキー
-セ se セロリ serori apio|celery|api|céleri|セロリ
-ソ so ソファ sofa sofá|sofa|sofà|canapé|ソファ
-タ ta タオル taoru toalla|towel|tovallola|serviette|タオル
-チ chi チーズ chīzu queso|cheese|formatge|fromage|チーズ
-ツ tsu ツアー tsuā viaje organizado|tour|viatge organitzat|voyage organisé|ツアー
+ア a アイス aisu helado|ice cream|gelat|glace|冷たくて甘い氷菓子
+イ i インク inku tinta|ink|tinta|encre|ペンで書くときに使う液体
+ウ u ウール ūru lana|wool|llana|laine|羊の毛から作る素材
+エ e エプロン epuron delantal|apron|davantal|tablier|料理のとき服の上につけるもの
+オ o オレンジ orenji naranja|orange|taronja|orange|だいだい色のかんきつ類
+カ ka カメラ kamera cámara de fotos|camera|càmera de fotos|appareil photo|写真を撮る道具
+キ ki キロ kiro kilo (según el contexto, kg o km)|kilo (kg or km depending on context)|quilo (segons el context, kg o km)|kilo (kg ou km selon le contexte)|重さや距離の単位を短く言う言葉
+ク ku クラス kurasu clase|class|classe|classe|学校で一緒に学ぶ組
+ケ ke ケーキ kēki pastel|cake|pastís|gâteau|誕生日などに食べる洋菓子
+コ ko コート kōto abrigo|coat|abric|manteau|寒い日に服の上に着るもの
+サ sa サラダ sarada ensalada|salad|ensalada|salade|野菜などをあえて作る料理
+シ shi シール shīru pegatina|sticker|adhesiu|autocollant|物に貼る小さな紙など
+ス su スキー sukī esquí|skiing|esquí|ski|細長い板で雪の上を滑るスポーツ
+セ se セロリ serori apio|celery|api|céleri|香りの強い茎や葉を食べる野菜
+ソ so ソファ sofa sofá|sofa|sofà|canapé|ゆったり座れる柔らかい椅子
+タ ta タオル taoru toalla|towel|tovallola|serviette|水を拭き取る布
+チ chi チーズ chīzu queso|cheese|formatge|fromage|乳を固めて作る食品
+ツ tsu ツアー tsuā viaje organizado|tour|viatge organitzat|voyage organisé|日程が決まっている旅行
 山 yama 山 yama montaña|mountain|muntanya|montagne|やま
 川 kawa 川 kawa río|river|riu|rivière|かわ
 木 ki 木 ki árbol|tree|arbre|arbre|き

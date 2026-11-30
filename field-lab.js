@@ -9,7 +9,7 @@ function fieldCard(week,round,logic){
   const unknown=tr('¿Qué valor falta?','Find the missing value.','Quin valor falta?','Quelle valeur manque ?','空欄の値は？');
   if(!logic){
     const records=[
-      [tr('Calibrar la regla','Calibrating a ruler','Calibrar el regle','Étalonner la règle','定規の目盛り'),['cm','mm'],10],
+      [tr('Expresar una longitud','Expressing a length','Expressar una longitud','Exprimer une longueur','長さの単位換算'),['cm','mm'],10],
       [tr('Llenar la cantimplora','Filling a flask','Omplir la cantimplora','Remplir la gourde','水筒の容量'),['L','mL'],1000],
       [tr('La masa de la carga','Cargo mass','La massa de la càrrega','La masse du chargement','荷物の質量'),['kg','g'],1000]
     ];

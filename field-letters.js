@@ -2,7 +2,7 @@
 // A weekly message uses the vocabulary in context. The first field indexes the missing word.
 const fieldLetters=`
 0|あめがふっています。|Está lloviendo.|It is raining.|Està plovent.|Il pleut.|雨が降っています。
-0|えきでともだちにあいます。|He quedado con una amiga en la estación.|I’m meeting a friend at the station.|He quedat amb una amiga a l’estació.|Je retrouve une amie à la gare.|駅で友達に会います。
+0|えきでともだちにあいます。|Me encuentro con un amigo en la estación.|I’m meeting a friend at the station.|Em trobe amb un amic a l’estació.|Je retrouve un ami à la gare.|駅で友達に会います。
 1|しろいくもがみえます。|Veo una nube blanca.|I can see a white cloud.|Veig un núvol blanc.|Je vois un nuage blanc.|白い雲が見えます。
 0|こえがきこえます。|Oigo una voz.|I can hear a voice.|Sent una veu.|J’entends une voix.|声が聞こえます。
 2|そらはあおいです。|El cielo es azul.|The sky is blue.|El cel és blau.|Le ciel est bleu.|空は青いです。
@@ -25,7 +25,7 @@ const fieldLetters=`
 0|山がみえます。|Se ve la montaña.|The mountain is visible.|Es veu la muntanya.|On voit la montagne.|山が見えます。
 1|月がきれいです。|La luna está preciosa.|The moon is beautiful.|La lluna està preciosa.|La lune est magnifique.|月がきれいです。
 2|石をひろいました。|He recogido una piedra.|I picked up a stone.|He arreplegat una pedra.|J’ai ramassé une pierre.|石を拾いました。
-0|つくえの上にあります。|Está encima de la mesa.|It is on the table.|Està damunt de la taula.|C’est sur la table.|机の上にあります。
+0|つくえの上にあります。|Está encima del escritorio.|It is on the desk.|Està damunt de l’escriptori.|C’est sur le bureau.|机の上にあります。
 2|手をあらいましょう。|Vamos a lavarnos las manos.|Let’s wash our hands.|Rentem-nos les mans.|Lavons-nous les mains.|手を洗いましょう。
 1|山道をあるきます。|Camino por un sendero de montaña.|I walk along a mountain path.|Camine per un sender de muntanya.|Je marche sur un sentier de montagne.|山道を歩きます。
 `.trim().split('\n').map(line=>{const [key,sentence,...gloss]=line.split('|');return {key:Number(key),sentence,gloss}});
