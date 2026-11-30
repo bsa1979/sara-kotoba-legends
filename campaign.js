@@ -39,6 +39,7 @@ function travel(r){
 }
 function openAtlas(){
   modal('ATLAS DE VIAJE','Los siete reinos');
+  btn(sagaTitle(),()=>sagaBook(),true);
   btn(trialName(),trialMenu,true);
   btn(routeT('Aventuras del reino|Realm adventures|Aventures del regne|Aventures du royaume|王国の冒険'),()=>routeMap());
   btn('Acertijos del reino',puzzleBook);

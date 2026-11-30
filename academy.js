@@ -38,6 +38,7 @@ panel.addEventListener('close',()=>spoken.pause());
 function doneCount(){return workbook.records.filter((row,i)=>row[0]===cap(i)).length}
 function openWorkbook(w=Math.floor(workbook.last/3)){
   modal(academyName(),weekName(w)+' · '+translate(realms[w%7][0]));para(doneCount()+' / 81');
+  btn(sagaTitle(),()=>sagaBook(Math.min(w,state.sagaWeek)),true);
   const select=document.createElement('select');select.setAttribute('aria-label',weekName(w));
   for(let i=0;i<27;i++)select.add(new Option(weekName(i)+' · '+lessons27.slice(i*3,i*3+3).map(v=>v.glyph).join(' '),i));
   select.value=w;select.onchange=()=>openWorkbook(Number(select.value));$('body').append(select);

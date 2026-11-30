@@ -16,3 +16,13 @@
 .route-target{font: bold clamp(32px,8vh,52px) Georgia;color:#ffe9aa;transition:left .2s}
 .route-drop{top:0;font: bold clamp(22px,6vh,40px) Georgia;color:#ffa5c4}
 .route-drop.light{color:#fff09d}
+
+.saga-scene{border:1px solid #d5bb86;border-radius:8px;padding:8px;background-size:cover;background-position:center;text-align:center}
+.saga-grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px;margin:auto;width:min(100%,260px)}
+.saga-grid span{background:#24253ac9;border:1px solid #ab977d;color:white;border-radius:5px;font:700 clamp(16px,4vh,24px)/1.4 system-ui}
+.saga-grid .danger{background:#813955;border-color:#ffc5cc}.saga-read{font-size:clamp(16px,3vw,24px);font-weight:bold;letter-spacing:1px}
+.saga-entry{font-size:.85em;margin-top:4px;padding:.3em .65em;pointer-events:auto;color:#ffe1a0}
+.saga-duel{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,36px)}.saga-duel .saga-grid{margin:0}
+.saga-crest{color:var(--aura);border:double 4px currentColor;border-radius:48% 52% 47% 53%;font:clamp(28px,6vw,48px) Georgia;display:grid;place-items:center;aspect-ratio:1;width:clamp(46px,10vw,90px);box-shadow:0 0 16px var(--aura),inset 0 0 14px var(--aura);animation:guardianHover 2.2s ease-in-out infinite alternate}
+.saga-grid .saga-avatar{background-size:cover;background-position:center;color:#fff;text-shadow:0 1px 3px #000;outline:2px solid #fff4bf}.saga-tools{display:flex;align-items:center;gap:6px;margin:.3em 0}.saga-tools select{flex:1}
+@media(prefers-reduced-motion:reduce){.saga-crest{animation:none}}

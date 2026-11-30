@@ -29,6 +29,7 @@ const routeLabel=id=>routeT(routeModes[routeMode(id)])+' · '+weekName(Math.floo
 const routePrize=id=>['✧','✦','♢'][routeMode(id)]+' '+translate(realms[routeRegion(id)][0])+' · '+weekName(Math.floor(id/3))+' · '+subjectNames()[id%3];
 function routeMap(region=state.region){
   modal(translate(realms[region][0]),routeT('Misiones de aventura|Adventure missions|Missions d’aventura|Missions d’aventure|冒険の任務'));
+  btn(sagaTitle(),()=>sagaBook(),true);
   para(routeT(routeLore[region]));
   for(let w=region;w<27;w+=7)for(let s=0;s<3;s++){const id=w*3+s;btn((routeHas('routeLoot',id)?'✓ ':'')+routeLabel(id),()=>routeBrief(id))}
 }
@@ -37,6 +38,7 @@ function routeBrief(id){
   if(routeHas('routePending',id)){routeTest(id);return}
   modal(weekName(w)+' · '+translate(realms[routeRegion(id)][0]),routeT(routeModes[m]));
   para(routeT(routeLore[routeRegion(id)]));para(routeT(routeHints[m]));
+  btn(sagaTitle(),()=>sagaBook(Math.min(w,state.sagaWeek)),true);
   btn(routeT('Entrar en la misión|Enter mission|Entra en la missió|Entrer en mission|任務を始める'),()=>routeRun(id),true);
   btn(subjectNames()[id%3],()=>openSession(id,null,true));
 }
@@ -66,6 +68,9 @@ function routeRun(id){
   for(let j=0;j<3;j++){const lane=el('i','','guardian-lane');lane.style.left=(j*100/3)+'%';board.append(lane)}
   board.append(hero,target);$('body').append(board,bar);
   let lane=1,goal=(w+1)%3,life=4,score=0,clock=0,spawn=.7,tick=0,last=performance.now(),cooldown=-2,shield=-1,ended=false;
+  let ward=false,frozenUntil=-1,doubleNext=false;
+  function collect(){score+=doubleNext?2:1;doubleNext=false}
+  function impact(){if(ward)ward=false;else life--}
   const falling=[],at=j=>((j+.5)*100/3)+'%';
   target.style.top=mode===2?'69%':'4%';
   function paint(){hero.style.left=at(lane);target.style.left=at(goal);bar.textContent='♥ '.repeat(life)+'　'+['✧','✦','♢'][mode]+' '+score+' / '+count}
@@ -80,10 +85,29 @@ function routeRun(id){
     if(mode===1||clock-cooldown<.65||ended)return;cooldown=clock;
     if(mode===2){shield=clock+.95;return}
     const beam=el('b','','guardian-beam');beam.style.left=at(lane);board.append(beam);setTimeout(()=>beam.remove(),400);
-    if(lane===goal){score++;goal=(goal+1+(score+w)%2)%3;paint();finish()}
+    if(lane===goal){collect();goal=(goal+1+(score+w)%2)%3;paint();finish()}
   }
   function key(e){if(!panel.open||!board.isConnected||!['ArrowLeft','ArrowRight',' '].includes(e.key))return;e.preventDefault();if(!e.repeat){if(e.key===' ')power();else move(e.key==='ArrowLeft'?-1:1)}}
   btn('←',()=>move(-1));if(mode!==1)btn(mode===0?routeT('Magia|Magic|Màgia|Magie|魔法'):routeT('Escudo|Shield|Escut|Bouclier|盾'),power,true);btn('→',()=>move(1));
+  if(state.sagaWeek>0){
+    const select=document.createElement('select');select.setAttribute('aria-label',sagaTitle());
+    sagaPowers.forEach((p,i)=>{if(state.sagaWeek>4*i)select.add(new Option(routeT(p),i))});
+    const tools=el('div','','saga-tools'),activate=el('button','✧');activate.setAttribute('aria-label',routeT('Usar habilidad|Use ability|Usa l’habilitat|Utiliser la capacité|能力を使う'));
+    tools.append(select,activate);$('body').append(tools);
+    activate.onclick=()=>{
+      const light=falling.find(f=>f.good);
+      switch(Number(select.value)){
+        case 0:ward=true;break;
+        case 1:frozenUntil=clock+2.5;break;
+        case 2:if(mode===1){if(!light)return;light.col=lane;light.node.style.left=at(lane)}else{goal=lane;if(mode===2)falling.forEach(f=>{f.col=lane;f.node.style.left=at(lane)})}break;
+        case 3:if(life===4)return;life++;break;
+        case 4:if(mode===1&&!light)return;move((mode===1?light.col:goal)-lane);break;
+        case 5:doubleNext=true;break;
+        case 6:collect();break;
+      }
+      activate.disabled=true;select.disabled=true;paint();finish();
+    };
+  }
   document.addEventListener('keydown',key);paint();
   function frame(now){
     if(ended||!panel.open||!board.isConnected){document.removeEventListener('keydown',key);return}
@@ -94,11 +118,11 @@ function routeRun(id){
       const node=el('b',good?'✦':'◆',good?'route-drop light':'route-drop');node.style.left=at(col);board.append(node);
       falling.push({col,good,node,y:0});spawn=clock+(mode===2?3.5:1.55)-tier*.12;tick++;
     }
-    hero.style.filter=shield>=clock?'drop-shadow(0 0 12px #fff) drop-shadow(0 0 6px #75ebff)':'';
+    hero.style.filter=shield>=clock||ward?'drop-shadow(0 0 12px #fff) drop-shadow(0 0 6px #75ebff)':'';
     for(let n=falling.length-1;n>=0;n--){
-      const f=falling[n];f.y+=dt*(.31+tier*.035);f.node.style.top=(f.y*83)+'%';if(f.y<.85)continue;
-      if(mode===2){if(lane===goal&&shield>=clock)score++;else life--;goal=(goal+1+(tick+w)%2)%3}
-      else if(f.col===lane){if(f.good)score++;else life--}
+      const f=falling[n];if(f.good||clock>=frozenUntil)f.y+=dt*(.31+tier*.035);f.node.style.top=(f.y*83)+'%';if(f.y<.85)continue;
+      if(mode===2){if(lane===f.col&&shield>=clock)collect();else impact();goal=(goal+1+(tick+w)%2)%3}
+      else if(f.col===lane){if(f.good)collect();else impact()}
       f.node.remove();falling.splice(n,1);paint();finish();if(ended)return;
     }
     requestAnimationFrame(frame);
