@@ -4,3 +4,6 @@
 
 
 .inscription{white-space:pre-wrap;text-align:center;padding:16px;border:1px solid #c9ab7a75;border-radius:4px;background:#142b36;color:#ffe5aa;font:600 clamp(18px,3vw,30px)/1.6 Georgia,serif}
+
+.study-grid{display:grid;grid-template-columns:minmax(135px,1fr) 1fr;gap:14px;align-items:center}.writing-pad{width:min(100%,240px);aspect-ratio:1;display:block;margin:auto;border:1px solid #d5b785;border-radius:8px;background:#fcf4df;touch-action:none;user-select:none;-webkit-user-select:none}.study-grid p{font-size:14px}.study-observed{line-height:1.13;font-size:clamp(16px,2.4vw,25px)}.academy-credit{display:inline-block;margin:8px 0;color:#e3c797;font-size:13px}
+@media(max-height:500px){.writing-pad{width:min(100%,42dvh)}.study-grid{grid-template-columns:minmax(120px,38%) 1fr}.study-grid p{margin:3px 0}}

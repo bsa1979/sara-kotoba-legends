@@ -70,8 +70,10 @@ function openQuest(q){
   modal('ENCUENTRO · '+q.npc.toUpperCase(),q.title);showPortrait(q.art);para(q.line);
   if(q.actor&&q.actor!==state.actor){btn('Cambiar a '+actors[q.actor].name,()=>{useActor(q.actor);openQuest(q)},true);return}
   fieldNotes(q);
-  const localVoice=window.speechSynthesis?.getVoices().find(v=>v.localService&&/^ja\b/i.test(v.lang));
-  if(localVoice)btn('Escuchar y repetir',()=>{speechSynthesis.cancel();for(const [term] of q.terms){const u=new SpeechSynthesisUtterance(term);u.lang='ja-JP';u.voice=localVoice;u.rate=.8;speechSynthesis.speak(u)}});
+  const greeting=['','森へようこそ。','船に乗りましょう。','音楽が聞こえますか。','星を見てください。','声が響きます。','お誕生日おめでとう。'][q.r];
+  const gloss=['',txt('Bienvenida al bosque.','Welcome to the forest.','Benvinguda al bosc.','Bienvenue dans la forêt.','森へようこそ。'),txt('Subamos a la barca.','Let’s board the boat.','Pugem a la barca.','Montons dans la barque.','船に乗りましょう。'),txt('¿Oyes la música?','Can you hear the music?','Sents la música?','Entends-tu la musique ?','音楽が聞こえますか。'),txt('Mira las estrellas.','Look at the stars.','Mira les estreles.','Regarde les étoiles.','星を見てください。'),txt('La voz resuena.','The voice echoes.','La veu ressona.','La voix résonne.','声が響きます。'),txt('Feliz cumpleaños.','Happy birthday.','Per molts anys.','Joyeux anniversaire.','お誕生日おめでとう。')][q.r];
+  para(greeting+' · '+gloss);audioButton(greeting);
+  for(const [term] of q.terms)if(wordVoices[term])btn('▷ '+term,()=>listen(term));
   btn('Interpretar la partitura',()=>inscription(q,0),true);
 }
 function inscription(q,step){

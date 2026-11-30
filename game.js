@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const canvas=$('world'), ctx=canvas.getContext('2d'), panel=$('panel');
-const key='kotoba.valle.v1', defaults={music:false,lang:"es",seals:"",region:0,chapter:0,actor:"vody",stage:0,x:243,started:false,name:'Sara',dedication:'Feliz cumpleaños, Sara',coat:0,sound:true};
+const key='kotoba.valle.v1', defaults={academy:"",music:false,lang:"es",seals:"",region:0,chapter:0,actor:"vody",stage:0,x:243,started:false,name:'Sara',dedication:'Feliz cumpleaños, Sara',coat:0,sound:true};
 let state={...defaults}, storageOK=true;
 try{const s=JSON.parse(localStorage.getItem(key)||'{}');
   for(const k of Object.keys(defaults))if(typeof s[k]===typeof defaults[k])state[k]=s[k];
@@ -41,7 +41,7 @@ function close(){panel.close()}
 $('close').onclick=close;
 let ac;
 function chime(){if(!state.sound)return;try{ac??=new AudioContext();ac.resume().catch(()=>{});[523,659,784].forEach((f,i)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+i*.12;o.frequency.value=f;v.gain.setValueAtTime(.035,t);v.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+.55)})}catch{}}
-function teach(i){const l=story.lessons[i];modal('NAO · GUARDIÁN DEL UMBRAL',i?'Un primer encuentro':'Una palabra en el papel');para(i?'«Ahora sí puedo presentarme. Soy Nao, el que guarda los faroles. ¿Y tú?»':'«Llevo tanto tiempo cuidando este arco que he olvidado cómo suena una visita. Prueba a saludarme».');para(l.term,'jp');para(l.reading+' · '+l.meaning+'.');if(!i)para('La última は de este saludo se lee «wa».');btn('Responder a Nao',()=>challenge(i),true)}
+function teach(i){const l=story.lessons[i];modal('NAO · GUARDIÁN DEL UMBRAL',i?'Un primer encuentro':'Una palabra en el papel');para(i?'«Ahora sí puedo presentarme. Soy Nao, el que guarda los faroles. ¿Y tú?»':'«Llevo tanto tiempo cuidando este arco que he olvidado cómo suena una visita. Prueba a saludarme».');para(l.term,'jp');para(l.reading+' · '+l.meaning+'.');if(!i)para('La última は de este saludo se lee «wa».');btn('Responder a Nao',()=>challenge(i),true);audioButton(l.term)}
 function challenge(i){const l=story.lessons[i];modal('CONVERSACIÓN · '+(i+1)+' / 2','Tu voz en el valle');para(l.prompt);const feedback=el('p','');feedback.setAttribute('aria-live','polite');$('body').append(feedback);
   l.choices.forEach((s,j)=>btn(s,()=>{if(j!==l.correct){feedback.textContent=l.hints[j];return}if(!i){teach(1);return}
     if(!review){state.stage=1;persist();hud()}chime();modal('NAO · GUARDIÁN DEL UMBRAL','La chispa del saludo');para('«'+state.name+'… ¡El papel recuerda tu nombre!» Una chispa tibia se posa en tu mano.');para(review?'Has recordado las dos expresiones.':'Llévala al gran farol bajo el segundo arco, al este.');btn('Volver al sendero',close,true)}))}

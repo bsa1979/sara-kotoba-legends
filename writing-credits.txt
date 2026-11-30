@@ -1,0 +1,14 @@
+Sara Kotoba Legends · Créditos del cuaderno
+
+Trazos: KanjiVG, Ulrich Apel y colaboradores.
+Fuente: https://github.com/KanjiVG/kanjivg/tree/master/kanji
+Licencia de los trazos y de su adaptación en stroke-data.js: Creative Commons Attribution-ShareAlike 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/
+Adaptación: selección y extracción de trayectorias SVG, ordenación y representación interactiva sobre una cuadrícula.
+
+Audio de referencia: síntesis japonesa con Open JTalk y la voz HTS «Mei», MMDAgent Project Team.
+Copyright (c) 2009–2013 Nagoya Institute of Technology, Department of Computer Science.
+https://www.mmdagent.jp/
+Voz bajo licencia Creative Commons Attribution 3.0: https://creativecommons.org/licenses/by/3.0/
+Los clips se han sintetizado localmente para esta aventura y se han comprimido en MP3. Las lecturas de los kanji se han seleccionado según la palabra del ejercicio. Una misma voz interpreta las muestras y las breves intervenciones japonesas. La música instrumental es una composición generada localmente por el juego.
+
